@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
+	"github.com/AlekSi/shoulda"
+	"github.com/AlekSi/shoulda/musta"
 )
 
 func TestRequestDecode(t *testing.T) {
@@ -98,32 +98,33 @@ func TestRequestDecode(t *testing.T) {
 	d := json.NewDecoder(bytes.NewReader(b))
 	d.DisallowUnknownFields()
 	var req Request
-	require.NoError(t, d.Decode(&req))
-	assert.True(t, req.Meta.HasScreen())
-	assert.Equal(t, []string{"закажи", "пиццу", "на", "льва", "толстого", "16", "на", "завтра"}, req.Request.NLU.Tokens)
-	require.Len(t, req.Request.NLU.Entities, 4)
+	musta.NoError(t, d.Decode(&req))
+	shoulda.BeTrue(t, req.Meta.HasScreen())
+	expectedTokens := []string{"закажи", "пиццу", "на", "льва", "толстого", "16", "на", "завтра"}
+	shoulda.BeDeepEqual(t, req.Request.NLU.Tokens, expectedTokens)
+	musta.BeEqual(t, len(req.Request.NLU.Entities), 4)
 
 	geo := req.Request.NLU.Entities[0]
-	assert.Equal(t, 2, geo.Tokens.Start)
-	assert.Equal(t, 6, geo.Tokens.End)
-	assert.Equal(t, EntityYandexGeo, geo.Type)
-	assert.Equal(t, &YandexGeo{Street: "льва толстого", HouseNumber: "16"}, geo.YandexGeo())
+	shoulda.BeEqual(t, geo.Tokens.Start, 2)
+	shoulda.BeEqual(t, geo.Tokens.End, 6)
+	shoulda.BeEqual(t, geo.Type, EntityYandexGeo)
+	shoulda.BeDeepEqual(t, geo.YandexGeo(), &YandexGeo{Street: "льва толстого", HouseNumber: "16"})
 
 	fio := req.Request.NLU.Entities[1]
-	assert.Equal(t, 3, fio.Tokens.Start)
-	assert.Equal(t, 5, fio.Tokens.End)
-	assert.Equal(t, EntityYandexFio, fio.Type)
-	assert.Equal(t, &YandexFio{FirstName: "лев", LastName: "толстой"}, fio.YandexFio())
+	shoulda.BeEqual(t, fio.Tokens.Start, 3)
+	shoulda.BeEqual(t, fio.Tokens.End, 5)
+	shoulda.BeEqual(t, fio.Type, EntityYandexFio)
+	shoulda.BeDeepEqual(t, fio.YandexFio(), &YandexFio{FirstName: "лев", LastName: "толстой"})
 
 	num := req.Request.NLU.Entities[2]
-	assert.Equal(t, 5, num.Tokens.Start)
-	assert.Equal(t, 6, num.Tokens.End)
-	assert.Equal(t, EntityYandexNumber, num.Type)
-	assert.Equal(t, "16", num.YandexNumber().String())
+	shoulda.BeEqual(t, num.Tokens.Start, 5)
+	shoulda.BeEqual(t, num.Tokens.End, 6)
+	shoulda.BeEqual(t, num.Type, EntityYandexNumber)
+	shoulda.BeEqual(t, num.YandexNumber().String(), "16")
 
 	dt := req.Request.NLU.Entities[3]
-	assert.Equal(t, 6, dt.Tokens.Start)
-	assert.Equal(t, 8, dt.Tokens.End)
-	assert.Equal(t, EntityYandexDateTime, dt.Type)
-	assert.Equal(t, &YandexDateTime{Day: 1, DayIsRelative: true}, dt.YandexDateTime())
+	shoulda.BeEqual(t, dt.Tokens.Start, 6)
+	shoulda.BeEqual(t, dt.Tokens.End, 8)
+	shoulda.BeEqual(t, dt.Type, EntityYandexDateTime)
+	shoulda.BeDeepEqual(t, dt.YandexDateTime(), &YandexDateTime{Day: 1, DayIsRelative: true})
 }
