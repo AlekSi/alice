@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
+	"github.com/AlekSi/shoulda"
+	"github.com/AlekSi/shoulda/musta"
 )
 
 func TestResponse(t *testing.T) {
@@ -41,8 +41,7 @@ func TestResponse(t *testing.T) {
 		t.Run("Decode", func(t *testing.T) {
 			d := json.NewDecoder(bytes.NewReader(b))
 			d.DisallowUnknownFields()
-			err := d.Decode(&actual)
-			require.NoError(t, err, "%#v", err)
+			musta.NoError(t, d.Decode(&actual))
 			expected := Response{
 				Version: "1.0",
 				Response: ResponsePayload{
@@ -61,13 +60,13 @@ func TestResponse(t *testing.T) {
 					UserID:    "AC9WC3DF6FCE052E45A4566A48E6B7193774B84814CE49A922E163B8B29881DC",
 				},
 			}
-			assert.Equal(t, expected, actual)
+			shoulda.BeDeepEqual(t, actual, expected)
 		})
 
 		t.Run("Encode", func(t *testing.T) {
 			actualB, err := json.MarshalIndent(actual, "\t\t", "\t")
-			require.NoError(t, err)
-			assert.Equal(t, strings.Split(string(b), "\n"), strings.Split(string(actualB), "\n"))
+			musta.NoError(t, err)
+			shoulda.BeDeepEqual(t, strings.Split(string(actualB), "\n"), strings.Split(string(b), "\n"))
 		})
 	})
 
@@ -110,8 +109,7 @@ func TestResponse(t *testing.T) {
 		t.Run("Decode", func(t *testing.T) {
 			d := json.NewDecoder(bytes.NewReader(b))
 			d.DisallowUnknownFields()
-			err := d.Decode(&actual)
-			require.NoError(t, err, "%#v", err)
+			musta.NoError(t, d.Decode(&actual))
 			expected := Response{
 				Version: "1.0",
 				Response: ResponsePayload{
@@ -143,13 +141,13 @@ func TestResponse(t *testing.T) {
 					UserID:    "AC9WC3DF6FCE052E45A4566A48E6B7193774B84814CE49A922E163B8B29881DC",
 				},
 			}
-			assert.Equal(t, expected, actual)
+			shoulda.BeDeepEqual(t, actual, expected)
 		})
 
 		t.Run("Encode", func(t *testing.T) {
 			actualB, err := json.MarshalIndent(actual, "\t\t", "\t")
-			require.NoError(t, err)
-			assert.Equal(t, strings.Split(string(b), "\n"), strings.Split(string(actualB), "\n"))
+			musta.NoError(t, err)
+			shoulda.BeDeepEqual(t, strings.Split(string(actualB), "\n"), strings.Split(string(b), "\n"))
 		})
 	})
 
@@ -207,8 +205,7 @@ func TestResponse(t *testing.T) {
 		t.Run("Decode", func(t *testing.T) {
 			d := json.NewDecoder(bytes.NewReader(b))
 			d.DisallowUnknownFields()
-			err := d.Decode(&actual)
-			require.NoError(t, err, "%#v", err)
+			musta.NoError(t, d.Decode(&actual))
 			expected := Response{
 				Version: "1.0",
 				Response: ResponsePayload{
@@ -255,13 +252,13 @@ func TestResponse(t *testing.T) {
 					UserID:    "AC9WC3DF6FCE052E45A4566A48E6B7193774B84814CE49A922E163B8B29881DC",
 				},
 			}
-			assert.Equal(t, expected, actual)
+			shoulda.BeDeepEqual(t, actual, expected)
 		})
 
 		t.Run("Encode", func(t *testing.T) {
 			actualB, err := json.MarshalIndent(actual, "\t\t", "\t")
-			require.NoError(t, err)
-			assert.Equal(t, strings.Split(string(b), "\n"), strings.Split(string(actualB), "\n"))
+			musta.NoError(t, err)
+			shoulda.BeDeepEqual(t, strings.Split(string(actualB), "\n"), strings.Split(string(b), "\n"))
 		})
 	})
 }

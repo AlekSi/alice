@@ -3,25 +3,19 @@ on: [push, pull_request]
 
 jobs:
   test:
-    strategy:
-      matrix:
-        go: [1.15.x]
-
-    name: Test with Go ${{ matrix.go }}
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-latest
 
     steps:
-    - name: Set up Go ${{ matrix.go }}
-      uses: actions/setup-go@v1
-      with:
-        go-version: ${{ matrix.go }}
-      id: go
-
     - name: Check out code
-      uses: actions/checkout@v1
+      uses: actions/checkout@v7
+
+    - name: Set up Go
+      uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod
 
     - name: Download dependencies
-      run: go get -t ./...
+      run: go mod download
 
     - name: Install
       run: go install -v ./...
